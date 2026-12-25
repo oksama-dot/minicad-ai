@@ -1,8 +1,10 @@
 # Roadmap
 
 ## v0.1 — Spec first (current)
-- [x] Parametric model spec format (JSON) + example part
-- [x] Deterministic spec validator (zero dependencies)
+- [x] Parametric model spec format (JSON + JSON Schema) + example parts
+- [x] Deterministic spec validator (zero dependencies) + unit tests
+- [x] Spec-generator prompt (plan → clarifying questions → spec draft)
+- [x] Architecture notes and references (text-to-CAD research, dsh-minicad, freecad-mcp)
 
 ## v0.2 — Language in
 - [ ] MiniMax model integration: natural-language request → spec draft
