@@ -25,8 +25,10 @@ CAD 建模（FreeCAD 等）→ STEP / STL 导出 → 人工核验
 
 早期原型（v0.1）：
 
-- ✅ 参数化模型规格格式（JSON）与示例（安装板）
-- ✅ 规格校验器：检查必填字段、单位与尺寸合法性（`src/minicad_ai/spec.py`，零依赖）
+- ✅ 参数化模型规格格式（JSON Schema：`spec.schema.json`）与示例（安装板、法兰）
+- ✅ 规格校验器：检查必填字段、单位与尺寸合法性（`src/minicad_ai/spec.py`，零依赖，含单元测试）
+- ✅ 规格生成提示词：计划 → 提问澄清 → 规格草稿（`prompts/spec-generator.md`）
+- ✅ 架构与参考资料：两段式生成、受限建模后端、安全边界（`docs/ARCHITECTURE.md`、`docs/REFERENCES.md`）
 - 🚧 MiniMax 模型接入：自然语言 → 规格草稿 + 澄清问题
 - 🚧 FreeCAD 建模后端：规格 → 实体 → STEP/STL
 - 🚧 三维预览与尺寸标注核验
