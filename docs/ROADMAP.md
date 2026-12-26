@@ -8,7 +8,8 @@
 - [x] Spec-generator prompt (plan → clarifying questions → spec draft)
 - [x] Architecture notes and references
 
-## v0.2 — Read the drawing
+## v0.2 — Read the drawing (tablet-first web app)
+- [ ] PWA web app sized for tablets: runs in Android and HarmonyOS tablet browsers, installable to home screen; no app-store build needed to validate
 - [ ] Upload a drawing image/PDF; vision model identifies title block, parts, dimensions, symbols
 - [ ] Plain-language explanation: what it is, key sizes, what to watch out for
 - [ ] Every claim points back to a location on the drawing; uncertain reads are flagged, never invented
@@ -22,7 +23,10 @@
 - [ ] Export a structured list (parts / dimensions / notes) as a table
 - [ ] Side-by-side original vs annotated view; versioned saves
 
-## Later
+## Later — native tablet apps
+- [ ] Flutter build for Android tablets (APK) once the PWA validates the workflow
+- [ ] HarmonyOS tablet build via the OpenHarmony SIG Flutter branch (HarmonyOS NEXT cannot install Android APKs, so it is a separate build from the same Dart codebase; plugin support to be verified)
+- [ ] Stylus-first markup if native builds happen; ArkTS rewrite only if Flutter-on-Harmony proves insufficient
 - [ ] DWG/DXF direct parsing for exact geometry and text
 - [ ] Natural-language modelling spec generation (the original v0.1 direction)
 - [ ] MCP server so coding agents can drive MiniCAD AI directly
