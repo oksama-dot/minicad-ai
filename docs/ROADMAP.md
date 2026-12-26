@@ -15,7 +15,7 @@
 - [ ] Every claim points back to a location on the drawing; uncertain reads are flagged, never invented
 
 ## v0.3 — Mark it up
-- [x] Symbol library catalog: 6 categories, 14 plain-language marks (`symbols/catalog.json`, see `symbols/README.md`)
+- [x] Symbol library catalog: 10 categories, 37 plain-language marks, weak-current first (network/wireless incl. Wi-Fi AP, video surveillance cameras, access & intercom, room & points) plus general markup (`symbols/catalog.json`, see `symbols/README.md`); weak-current devices auto-number by prefix (AP-01, CAM-01, …)
 - [ ] One-tap add from the symbol library: pick a mark, tap the drawing to place it, drag to adjust, double-tap to edit text; numbering auto-increments
 - [ ] AI-suggested marks chosen only from the symbol library, pre-placed for the user to accept, move, or delete
 - [ ] Export the annotated drawing (image/PDF)
