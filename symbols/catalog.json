@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "description": "MiniCAD AI 标识标记库：为不懂 CAD 的人准备的常用标记，点选即可添加到图纸上，拖动定位，双击改文字。AI 建议标识时也从本库选，不自创符号。",
+  "categories": [
+    {"id": "highlight", "name_en": "Highlight", "name_zh": "圈注"},
+    {"id": "pointer", "name_en": "Pointer", "name_zh": "指向"},
+    {"id": "numbering", "name_en": "Numbering", "name_zh": "编号"},
+    {"id": "status", "name_en": "Status", "name_zh": "状态"},
+    {"id": "text", "name_en": "Text", "name_zh": "文字"},
+    {"id": "measure", "name_en": "Measure", "name_zh": "测量"}
+  ],
+  "symbols": [
+    {"category": "highlight", "default_color": "#e53935", "editable": ["color", "size"], "id": "circle", "name_en": "Circle", "name_zh": "圆圈", "shape": "ellipse-outline", "usage_zh": "圈出要看的位置"},
+    {"category": "highlight", "default_color": "#e53935", "editable": ["color", "size"], "id": "rectangle", "name_en": "Rectangle", "name_zh": "方框", "shape": "rect-outline", "usage_zh": "框出一块区域"},
+    {"category": "highlight", "default_color": "#fdd835", "editable": ["color", "size"], "id": "highlight-fill", "name_en": "Highlighter", "name_zh": "荧光涂抹", "shape": "freehand-fill", "usage_zh": "像荧光笔一样涂亮重点"},
+    {"category": "pointer", "default_color": "#1e88e5", "editable": ["color", "size", "label"], "id": "arrow", "name_en": "Arrow", "name_zh": "箭头", "shape": "arrow-line", "usage_zh": "指向某个零件或尺寸"},
+    {"category": "pointer", "default_color": "#1e88e5", "editable": ["color", "label"], "id": "leader-note", "name_en": "Leader note", "name_zh": "引线备注", "shape": "leader-line", "usage_zh": "从位置拉一条线出来写说明"},
+    {"auto_increment": true, "category": "numbering", "default_color": "#fb8c00", "editable": ["color", "label"], "id": "number-badge", "name_en": "Number badge", "name_zh": "数字编号", "shape": "circle-badge", "usage_zh": "给多个位置依次编号 1、2、3，自动递增"},
+    {"auto_increment": true, "category": "numbering", "default_color": "#fb8c00", "editable": ["color", "label"], "id": "letter-badge", "name_en": "Letter badge", "name_zh": "字母编号", "shape": "square-badge", "usage_zh": "给多个位置依次编号 A、B、C，自动递增"},
+    {"category": "status", "default_color": "#43a047", "editable": ["color", "size"], "id": "check-ok", "name_en": "Check OK", "name_zh": "对勾（没问题）", "shape": "check", "usage_zh": "这个位置确认没问题"},
+    {"category": "status", "default_color": "#e53935", "editable": ["color", "size", "label"], "id": "cross-ng", "name_en": "Cross NG", "name_zh": "叉号（有问题）", "shape": "cross", "usage_zh": "这个位置有问题，可附一句说明"},
+    {"category": "status", "default_color": "#8e24aa", "editable": ["color", "label"], "id": "question", "name_en": "Question", "name_zh": "问号（待确认）", "shape": "question-badge", "usage_zh": "看不懂或要问别人的地方"},
+    {"category": "status", "default_color": "#fb8c00", "editable": ["color", "label"], "id": "exclamation", "name_en": "Attention", "name_zh": "感叹号（注意）", "shape": "exclamation-badge", "usage_zh": "重要、别漏看的地方"},
+    {"category": "text", "default_color": "#37474f", "editable": ["color", "label", "size"], "id": "text-note", "name_en": "Text note", "name_zh": "文字备注", "shape": "text-box", "usage_zh": "直接在图上写一句话"},
+    {"category": "measure", "default_color": "#00897b", "editable": ["color", "label"], "id": "dimension", "name_en": "Dimension line", "name_zh": "尺寸线", "shape": "dimension-line", "usage_zh": "标出两点之间的距离，数值由人填写或 AI 读图填入待确认"},
+    {"category": "measure", "default_color": "#00897b", "editable": ["color", "label"], "id": "angle", "name_en": "Angle mark", "name_zh": "角度标记", "shape": "angle-arc", "usage_zh": "标出一个角的大小，数值由人填写或 AI 读图填入待确认"}
+  ],
+  "add_flow": {
+    "ai_suggested": "AI 读图后从本库选标记并预放到对应位置，用户逐个接受、移动或删除；AI 不自创库外符号",
+    "layer": "所有标记在独立标注层，原图不被覆盖；可整层隐藏、撤销、导出",
+    "manual": "点标记库图标 → 选标记 → 点图纸位置放下 → 拖动微调 → 双击改文字；编号类自动递增"
+  }
+}
