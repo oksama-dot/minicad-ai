@@ -1,59 +1,45 @@
 # MiniCAD AI
 
-**用自然语言做 CAD：把一句话需求变成可核验的参数化模型规格。**
-*AI-powered natural-language CAD: turn a prompt into a verifiable parametric model spec.*
+**不懂 CAD，也能看懂图纸：AI 帮你读图、讲清，并做简单标识。**
+*AI drawing reader for non-CAD users: understand a drawing and mark it up, in plain language.*
 
-MiniCAD AI 是一个早期开源项目，探索如何用大模型（以 MiniMax 模型为目标接入对象）理解零件需求、生成结构化的参数化建模规格，再由确定性程序校验尺寸、导出给 FreeCAD 等 CAD 工具建模。人负责提出要求、查看模型和确认结果，AI 负责把模糊描述翻译成精确参数。
+MiniCAD AI 是一个早期开源项目，服务对象是**不懂 CAD、但工作里要看图纸的人**。真实需求不是建模，而是：拿到一张图纸，能知道这是什么、关键尺寸是多少、符号是什么意思，并能在图上做简单标识（圈注、编号、备注），再把标注后的图或一份清单交出去。
 
 ## 为什么做这个
 
-传统 CAD 的门槛在操作：命令、约束、特征树。很多真实需求其实一句话就能说清——「做一个 80×50×6mm 的安装板，四角各一个直径 5mm 的通孔」。MiniCAD AI 想验证一条流水线：
+很多岗位要和图纸打交道，却没学过 CAD：看不懂视图、尺寸和符号，更不会在专业软件里标注。传统 CAD 软件的门槛在操作——命令、约束、特征树，对只是「看图+标识」的人太重了。
+
+MiniCAD AI 想验证一条轻量流水线：
 
 ```
-自然语言需求 / 参考图纸
-        │  大模型理解意图、补齐参数、提出澄清问题
+图纸（图片 / PDF / DWG 导出图）
+        │  大模型读图：识别零件、尺寸、符号、标题栏
         ▼
-参数化模型规格（JSON，见 examples/）
-        │  确定性校验：尺寸为正、单位统一、特征完整
+大白话讲解 + 结构化清单（是什么 / 多大 / 注意什么）
+        │  人确认、纠正
         ▼
-CAD 建模（FreeCAD 等）→ STEP / STL 导出 → 人工核验
+简单标识：圈注、编号、文字备注 → 导出标注图 / 清单
 ```
 
-关键原则：**模型只产出规格，不直接产出几何**。规格是可读、可改、可版本管理的文本；尺寸对不对由程序校验和人来确认，而不是靠模型「感觉」。
+关键原则：**AI 负责读和讲，人负责确认**。识别结果必须能指回图上的位置（哪个尺寸、哪个符号），讲不清或看不准的明确标注「不确定」，不编造尺寸。
 
 ## 当前状态
 
-早期原型（v0.1）：
+早期原型，2026-12-26 按真实需求重新定位（此前方向为自然语言生成建模规格，现降为远期探索）：
 
-- ✅ 参数化模型规格格式（JSON Schema：`spec.schema.json`）与示例（安装板、法兰）
-- ✅ 规格校验器：检查必填字段、单位与尺寸合法性（`src/minicad_ai/spec.py`，零依赖，含单元测试）
-- ✅ 规格生成提示词：计划 → 提问澄清 → 规格草稿（`prompts/spec-generator.md`）
-- ✅ 架构与参考资料：两段式生成、受限建模后端、安全边界（`docs/ARCHITECTURE.md`、`docs/REFERENCES.md`）
-- 🚧 MiniMax 模型接入：自然语言 → 规格草稿 + 澄清问题
-- 🚧 FreeCAD 建模后端：规格 → 实体 → STEP/STL
-- 🚧 三维预览与尺寸标注核验
+- ✅ 参数化模型规格格式与校验器（v0.1 遗留，`spec.schema.json`、`src/minicad_ai/spec.py`，零依赖，含单元测试）——保留作为结构化清单的校验基础
+- ✅ 架构与参考资料（`docs/ARCHITECTURE.md`、`docs/REFERENCES.md`）
+- 🚧 图纸读图：上传图片/PDF，大模型识别标题栏、尺寸、符号并用大白话讲解
+- 🚧 简单标识：在图上圈注、编号、加备注，导出标注图
+- 🚧 清单导出：把识别出的尺寸/零件整理成表格
 
 ## 快速开始
 
-校验一个模型规格：
+校验一个结构化规格（现有原型）：
 
 ```bash
 python3 -m src.minicad_ai.spec examples/bracket.spec.json
 # OK: bracket (mm) — 5 features
-```
-
-规格示例（节选）：
-
-```json
-{
-  "name": "bracket",
-  "units": "mm",
-  "features": [
-    {"type": "box", "size": [80, 50, 6]},
-    {"type": "hole", "diameter": 5, "position": [10, 10], "through": true}
-  ],
-  "export": ["STEP", "STL"]
-}
 ```
 
 ## 路线图
@@ -63,5 +49,5 @@ python3 -m src.minicad_ai.spec examples/bracket.spec.json
 ## 说明
 
 - 本项目与 MiniMax 官方无隶属关系；MiniMax 是计划接入的模型服务商之一。
-- 几何有效与尺寸校验不等于结构强度或加工可行性验证；制造前请由专业人员复核。
+- AI 读图结果可能有误，关键尺寸请对照原图复核；涉及制造、施工等用途，请由专业人员确认。
 - License: MIT
