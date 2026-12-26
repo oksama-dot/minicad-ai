@@ -1,33 +1,711 @@
 {
-  "version": 1,
-  "description": "MiniCAD AI 标识标记库：为不懂 CAD 的人准备的常用标记，点选即可添加到图纸上，拖动定位，双击改文字。AI 建议标识时也从本库选，不自创符号。",
-  "categories": [
-    {"id": "highlight", "name_en": "Highlight", "name_zh": "圈注"},
-    {"id": "pointer", "name_en": "Pointer", "name_zh": "指向"},
-    {"id": "numbering", "name_en": "Numbering", "name_zh": "编号"},
-    {"id": "status", "name_en": "Status", "name_zh": "状态"},
-    {"id": "text", "name_en": "Text", "name_zh": "文字"},
-    {"id": "measure", "name_en": "Measure", "name_zh": "测量"}
-  ],
-  "symbols": [
-    {"category": "highlight", "default_color": "#e53935", "editable": ["color", "size"], "id": "circle", "name_en": "Circle", "name_zh": "圆圈", "shape": "ellipse-outline", "usage_zh": "圈出要看的位置"},
-    {"category": "highlight", "default_color": "#e53935", "editable": ["color", "size"], "id": "rectangle", "name_en": "Rectangle", "name_zh": "方框", "shape": "rect-outline", "usage_zh": "框出一块区域"},
-    {"category": "highlight", "default_color": "#fdd835", "editable": ["color", "size"], "id": "highlight-fill", "name_en": "Highlighter", "name_zh": "荧光涂抹", "shape": "freehand-fill", "usage_zh": "像荧光笔一样涂亮重点"},
-    {"category": "pointer", "default_color": "#1e88e5", "editable": ["color", "size", "label"], "id": "arrow", "name_en": "Arrow", "name_zh": "箭头", "shape": "arrow-line", "usage_zh": "指向某个零件或尺寸"},
-    {"category": "pointer", "default_color": "#1e88e5", "editable": ["color", "label"], "id": "leader-note", "name_en": "Leader note", "name_zh": "引线备注", "shape": "leader-line", "usage_zh": "从位置拉一条线出来写说明"},
-    {"auto_increment": true, "category": "numbering", "default_color": "#fb8c00", "editable": ["color", "label"], "id": "number-badge", "name_en": "Number badge", "name_zh": "数字编号", "shape": "circle-badge", "usage_zh": "给多个位置依次编号 1、2、3，自动递增"},
-    {"auto_increment": true, "category": "numbering", "default_color": "#fb8c00", "editable": ["color", "label"], "id": "letter-badge", "name_en": "Letter badge", "name_zh": "字母编号", "shape": "square-badge", "usage_zh": "给多个位置依次编号 A、B、C，自动递增"},
-    {"category": "status", "default_color": "#43a047", "editable": ["color", "size"], "id": "check-ok", "name_en": "Check OK", "name_zh": "对勾（没问题）", "shape": "check", "usage_zh": "这个位置确认没问题"},
-    {"category": "status", "default_color": "#e53935", "editable": ["color", "size", "label"], "id": "cross-ng", "name_en": "Cross NG", "name_zh": "叉号（有问题）", "shape": "cross", "usage_zh": "这个位置有问题，可附一句说明"},
-    {"category": "status", "default_color": "#8e24aa", "editable": ["color", "label"], "id": "question", "name_en": "Question", "name_zh": "问号（待确认）", "shape": "question-badge", "usage_zh": "看不懂或要问别人的地方"},
-    {"category": "status", "default_color": "#fb8c00", "editable": ["color", "label"], "id": "exclamation", "name_en": "Attention", "name_zh": "感叹号（注意）", "shape": "exclamation-badge", "usage_zh": "重要、别漏看的地方"},
-    {"category": "text", "default_color": "#37474f", "editable": ["color", "label", "size"], "id": "text-note", "name_en": "Text note", "name_zh": "文字备注", "shape": "text-box", "usage_zh": "直接在图上写一句话"},
-    {"category": "measure", "default_color": "#00897b", "editable": ["color", "label"], "id": "dimension", "name_en": "Dimension line", "name_zh": "尺寸线", "shape": "dimension-line", "usage_zh": "标出两点之间的距离，数值由人填写或 AI 读图填入待确认"},
-    {"category": "measure", "default_color": "#00897b", "editable": ["color", "label"], "id": "angle", "name_en": "Angle mark", "name_zh": "角度标记", "shape": "angle-arc", "usage_zh": "标出一个角的大小，数值由人填写或 AI 读图填入待确认"}
-  ],
   "add_flow": {
     "ai_suggested": "AI 读图后从本库选标记并预放到对应位置，用户逐个接受、移动或删除；AI 不自创库外符号",
     "layer": "所有标记在独立标注层，原图不被覆盖；可整层隐藏、撤销、导出",
-    "manual": "点标记库图标 → 选标记 → 点图纸位置放下 → 拖动微调 → 双击改文字；编号类自动递增"
-  }
+    "manual": "点标记库图标 → 选标记 → 点图纸位置放下 → 拖动微调 → 双击改文字；弱电设备按前缀自动编号（如 AP-01、CAM-01），编号类自动递增"
+  },
+  "categories": [
+    {
+      "id": "weak-network",
+      "name_en": "Weak-current: Network & Wireless",
+      "name_zh": "弱电·网络无线"
+    },
+    {
+      "id": "weak-video",
+      "name_en": "Weak-current: Video Surveillance",
+      "name_zh": "弱电·视频监控"
+    },
+    {
+      "id": "weak-access",
+      "name_en": "Weak-current: Access & Intercom",
+      "name_zh": "弱电·门禁对讲"
+    },
+    {
+      "id": "weak-infra",
+      "name_en": "Weak-current: Room & Points",
+      "name_zh": "弱电·机房与点位"
+    },
+    {
+      "id": "highlight",
+      "name_en": "Highlight",
+      "name_zh": "圈注"
+    },
+    {
+      "id": "pointer",
+      "name_en": "Pointer",
+      "name_zh": "指向"
+    },
+    {
+      "id": "numbering",
+      "name_en": "Numbering",
+      "name_zh": "编号"
+    },
+    {
+      "id": "status",
+      "name_en": "Status",
+      "name_zh": "状态"
+    },
+    {
+      "id": "text",
+      "name_en": "Text",
+      "name_zh": "文字"
+    },
+    {
+      "id": "measure",
+      "name_en": "Measure",
+      "name_zh": "测量"
+    }
+  ],
+  "description": "MiniCAD AI 标识标记库：以弱电标识为主（无线、监控摄像头、门禁对讲、机房点位），另含通用圈注/指向/编号/状态/文字/测量标记。点选即可添加到图纸上，拖动定位，双击改文字；弱电设备自动按前缀编号（如 AP-01、CAM-01）。AI 建议标识时也从本库选，不自创符号。",
+  "symbols": [
+    {
+      "aliases_zh": [
+        "WiFi",
+        "无线接入点",
+        "无线覆盖"
+      ],
+      "auto_increment": true,
+      "category": "weak-network",
+      "default_color": "#1e88e5",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "wifi-ap",
+      "label_prefix": "AP",
+      "name_en": "Wireless AP",
+      "name_zh": "无线 AP",
+      "shape": "wifi-ap",
+      "usage_zh": "标无线网络覆盖的设备位置，通常装在吊顶或墙上"
+    },
+    {
+      "aliases_zh": [
+        "网口",
+        "信息点",
+        "数据点"
+      ],
+      "auto_increment": true,
+      "category": "weak-network",
+      "default_color": "#1e88e5",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "network-outlet",
+      "label_prefix": "TO",
+      "name_en": "Network outlet",
+      "name_zh": "网络信息点",
+      "shape": "network-outlet",
+      "usage_zh": "标墙上或桌面接网线的插口位置"
+    },
+    {
+      "aliases_zh": [
+        "电话插口",
+        "语音点"
+      ],
+      "auto_increment": true,
+      "category": "weak-network",
+      "default_color": "#1e88e5",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "telephone-outlet",
+      "label_prefix": "TP",
+      "name_en": "Telephone outlet",
+      "name_zh": "电话点",
+      "shape": "telephone-outlet",
+      "usage_zh": "标接电话线的插口位置"
+    },
+    {
+      "aliases_zh": [
+        "网络交换机"
+      ],
+      "auto_increment": true,
+      "category": "weak-network",
+      "default_color": "#1565c0",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "switch",
+      "label_prefix": "SW",
+      "name_en": "Network switch",
+      "name_zh": "交换机",
+      "shape": "switch",
+      "usage_zh": "标把多条网线汇聚到一起的设备位置"
+    },
+    {
+      "aliases_zh": [
+        "网关"
+      ],
+      "auto_increment": true,
+      "category": "weak-network",
+      "default_color": "#1565c0",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "router",
+      "label_prefix": "R",
+      "name_en": "Router",
+      "name_zh": "路由器",
+      "shape": "router",
+      "usage_zh": "标连接外网的路由器位置"
+    },
+    {
+      "aliases_zh": [
+        "光猫",
+        "光纤入户"
+      ],
+      "auto_increment": true,
+      "category": "weak-network",
+      "default_color": "#1565c0",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "onu",
+      "label_prefix": "ONU",
+      "name_en": "ONU / Fiber terminal",
+      "name_zh": "光猫 / 光纤终端",
+      "shape": "onu",
+      "usage_zh": "标光纤进来后转换信号的设备位置"
+    },
+    {
+      "aliases_zh": [
+        "半球",
+        "室内摄像头"
+      ],
+      "auto_increment": true,
+      "category": "weak-video",
+      "default_color": "#c62828",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "camera-dome",
+      "label_prefix": "CAM",
+      "name_en": "Dome camera",
+      "name_zh": "半球摄像头",
+      "shape": "camera-dome",
+      "usage_zh": "标半球形监控摄像头位置，多装吊顶"
+    },
+    {
+      "aliases_zh": [
+        "枪机",
+        "室外摄像头"
+      ],
+      "auto_increment": true,
+      "category": "weak-video",
+      "default_color": "#c62828",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "camera-bullet",
+      "label_prefix": "CAM",
+      "name_en": "Bullet camera",
+      "name_zh": "枪型摄像头",
+      "shape": "camera-bullet",
+      "usage_zh": "标长筒形监控摄像头位置，多装墙面或立杆，朝向可调"
+    },
+    {
+      "aliases_zh": [
+        "球机",
+        "云台摄像头"
+      ],
+      "auto_increment": true,
+      "category": "weak-video",
+      "default_color": "#c62828",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "camera-ptz",
+      "label_prefix": "CAM",
+      "name_en": "PTZ camera",
+      "name_zh": "球机摄像头",
+      "shape": "camera-ptz",
+      "usage_zh": "标可转动巡视的球形摄像头位置"
+    },
+    {
+      "aliases_zh": [
+        "硬盘录像机",
+        "监控主机"
+      ],
+      "auto_increment": true,
+      "category": "weak-video",
+      "default_color": "#ad1457",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "nvr",
+      "label_prefix": "NVR",
+      "name_en": "NVR recorder",
+      "name_zh": "录像机 NVR",
+      "shape": "nvr",
+      "usage_zh": "标存监控录像的主机位置"
+    },
+    {
+      "aliases_zh": [
+        "大屏",
+        "电视墙",
+        "显示器"
+      ],
+      "auto_increment": true,
+      "category": "weak-video",
+      "default_color": "#ad1457",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "monitor-wall",
+      "label_prefix": "MON",
+      "name_en": "Surveillance monitor",
+      "name_zh": "监控显示屏",
+      "shape": "monitor",
+      "usage_zh": "标看监控画面的屏幕位置"
+    },
+    {
+      "aliases_zh": [
+        "刷卡器",
+        "读卡器",
+        "人脸门禁"
+      ],
+      "auto_increment": true,
+      "category": "weak-access",
+      "default_color": "#6a1b9a",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "access-reader",
+      "label_prefix": "CR",
+      "name_en": "Access card reader",
+      "name_zh": "门禁读卡器",
+      "shape": "card-reader",
+      "usage_zh": "标刷卡或刷脸开门的设备位置"
+    },
+    {
+      "aliases_zh": [
+        "磁力锁",
+        "电插锁"
+      ],
+      "auto_increment": true,
+      "category": "weak-access",
+      "default_color": "#6a1b9a",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "electric-lock",
+      "label_prefix": "EL",
+      "name_en": "Electric lock",
+      "name_zh": "电锁",
+      "shape": "electric-lock",
+      "usage_zh": "标门上电控锁的位置"
+    },
+    {
+      "aliases_zh": [
+        "开门按钮"
+      ],
+      "auto_increment": true,
+      "category": "weak-access",
+      "default_color": "#6a1b9a",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "exit-button",
+      "label_prefix": "EB",
+      "name_en": "Exit button",
+      "name_zh": "出门按钮",
+      "shape": "exit-button",
+      "usage_zh": "标室内按一下开门的按钮位置"
+    },
+    {
+      "aliases_zh": [
+        "室内机",
+        "对讲分机"
+      ],
+      "auto_increment": true,
+      "category": "weak-access",
+      "default_color": "#00838f",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "intercom-indoor",
+      "label_prefix": "VI",
+      "name_en": "Video intercom indoor unit",
+      "name_zh": "可视对讲室内机",
+      "shape": "intercom-indoor",
+      "usage_zh": "标屋里接听门口呼叫、看画面的机器位置"
+    },
+    {
+      "aliases_zh": [
+        "门口机",
+        "单元门口机"
+      ],
+      "auto_increment": true,
+      "category": "weak-access",
+      "default_color": "#00838f",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "intercom-door",
+      "label_prefix": "VD",
+      "name_en": "Video intercom door station",
+      "name_zh": "可视对讲门口机",
+      "shape": "intercom-door",
+      "usage_zh": "标门口呼叫住户的机器位置"
+    },
+    {
+      "aliases_zh": [
+        "音箱",
+        "扬声器",
+        "背景音乐"
+      ],
+      "auto_increment": true,
+      "category": "weak-access",
+      "default_color": "#00838f",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "speaker",
+      "label_prefix": "SP",
+      "name_en": "Broadcast speaker",
+      "name_zh": "广播喇叭",
+      "shape": "speaker",
+      "usage_zh": "标广播或背景音乐喇叭位置"
+    },
+    {
+      "aliases_zh": [
+        "多媒体箱",
+        "信息箱"
+      ],
+      "auto_increment": true,
+      "category": "weak-infra",
+      "default_color": "#455a64",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "weak-box",
+      "label_prefix": "WB",
+      "name_en": "Weak-current box",
+      "name_zh": "弱电箱",
+      "shape": "weak-box",
+      "usage_zh": "标汇聚网线、电话线的小箱子位置"
+    },
+    {
+      "aliases_zh": [
+        "网络机柜",
+        "设备柜"
+      ],
+      "auto_increment": true,
+      "category": "weak-infra",
+      "default_color": "#455a64",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "cabinet",
+      "label_prefix": "CAB",
+      "name_en": "Equipment cabinet",
+      "name_zh": "机柜",
+      "shape": "cabinet",
+      "usage_zh": "标放交换机、录像机等设备的柜子位置"
+    },
+    {
+      "aliases_zh": [
+        "备用电源"
+      ],
+      "auto_increment": true,
+      "category": "weak-infra",
+      "default_color": "#455a64",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "ups",
+      "label_prefix": "UPS",
+      "name_en": "UPS",
+      "name_zh": "UPS 不间断电源",
+      "shape": "ups",
+      "usage_zh": "标停电时给弱电设备供电的备用电源位置"
+    },
+    {
+      "aliases_zh": [
+        "桥架",
+        "线槽"
+      ],
+      "auto_increment": true,
+      "category": "weak-infra",
+      "default_color": "#78909c",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "cable-tray",
+      "label_prefix": "CT",
+      "name_en": "Cable tray",
+      "name_zh": "弱电桥架",
+      "shape": "cable-tray",
+      "usage_zh": "标走网线、监控线的桥架或线槽路线"
+    },
+    {
+      "aliases_zh": [
+        "人体感应",
+        "入侵探测"
+      ],
+      "auto_increment": true,
+      "category": "weak-infra",
+      "default_color": "#ef6c00",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "infrared-detector",
+      "label_prefix": "IR",
+      "name_en": "Infrared detector",
+      "name_zh": "红外探测器",
+      "shape": "infrared-detector",
+      "usage_zh": "标探测有人移动的报警设备位置"
+    },
+    {
+      "aliases_zh": [
+        "报警按钮",
+        "求助按钮"
+      ],
+      "auto_increment": true,
+      "category": "weak-infra",
+      "default_color": "#c62828",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "emergency-button",
+      "label_prefix": "SOS",
+      "name_en": "Emergency button",
+      "name_zh": "紧急报警按钮",
+      "shape": "emergency-button",
+      "usage_zh": "标一按就报警求助的按钮位置"
+    },
+    {
+      "category": "highlight",
+      "default_color": "#e53935",
+      "editable": [
+        "color",
+        "size"
+      ],
+      "id": "circle",
+      "name_en": "Circle",
+      "name_zh": "圆圈",
+      "shape": "ellipse-outline",
+      "usage_zh": "圈出要看的位置"
+    },
+    {
+      "category": "highlight",
+      "default_color": "#e53935",
+      "editable": [
+        "color",
+        "size"
+      ],
+      "id": "rectangle",
+      "name_en": "Rectangle",
+      "name_zh": "方框",
+      "shape": "rect-outline",
+      "usage_zh": "框出一块区域"
+    },
+    {
+      "category": "highlight",
+      "default_color": "#fdd835",
+      "editable": [
+        "color",
+        "size"
+      ],
+      "id": "highlight-fill",
+      "name_en": "Highlighter",
+      "name_zh": "荧光涂抹",
+      "shape": "freehand-fill",
+      "usage_zh": "像荧光笔一样涂亮重点"
+    },
+    {
+      "category": "pointer",
+      "default_color": "#1e88e5",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "arrow",
+      "name_en": "Arrow",
+      "name_zh": "箭头",
+      "shape": "arrow-line",
+      "usage_zh": "指向某个零件或尺寸"
+    },
+    {
+      "category": "pointer",
+      "default_color": "#1e88e5",
+      "editable": [
+        "color",
+        "label"
+      ],
+      "id": "leader-note",
+      "name_en": "Leader note",
+      "name_zh": "引线备注",
+      "shape": "leader-line",
+      "usage_zh": "从位置拉一条线出来写说明"
+    },
+    {
+      "auto_increment": true,
+      "category": "numbering",
+      "default_color": "#fb8c00",
+      "editable": [
+        "color",
+        "label"
+      ],
+      "id": "number-badge",
+      "name_en": "Number badge",
+      "name_zh": "数字编号",
+      "shape": "circle-badge",
+      "usage_zh": "给多个位置依次编号 1、2、3，自动递增"
+    },
+    {
+      "auto_increment": true,
+      "category": "numbering",
+      "default_color": "#fb8c00",
+      "editable": [
+        "color",
+        "label"
+      ],
+      "id": "letter-badge",
+      "name_en": "Letter badge",
+      "name_zh": "字母编号",
+      "shape": "square-badge",
+      "usage_zh": "给多个位置依次编号 A、B、C，自动递增"
+    },
+    {
+      "category": "status",
+      "default_color": "#43a047",
+      "editable": [
+        "color",
+        "size"
+      ],
+      "id": "check-ok",
+      "name_en": "Check OK",
+      "name_zh": "对勾（没问题）",
+      "shape": "check",
+      "usage_zh": "这个位置确认没问题"
+    },
+    {
+      "category": "status",
+      "default_color": "#e53935",
+      "editable": [
+        "color",
+        "size",
+        "label"
+      ],
+      "id": "cross-ng",
+      "name_en": "Cross NG",
+      "name_zh": "叉号（有问题）",
+      "shape": "cross",
+      "usage_zh": "这个位置有问题，可附一句说明"
+    },
+    {
+      "category": "status",
+      "default_color": "#8e24aa",
+      "editable": [
+        "color",
+        "label"
+      ],
+      "id": "question",
+      "name_en": "Question",
+      "name_zh": "问号（待确认）",
+      "shape": "question-badge",
+      "usage_zh": "看不懂或要问别人的地方"
+    },
+    {
+      "category": "status",
+      "default_color": "#fb8c00",
+      "editable": [
+        "color",
+        "label"
+      ],
+      "id": "exclamation",
+      "name_en": "Attention",
+      "name_zh": "感叹号（注意）",
+      "shape": "exclamation-badge",
+      "usage_zh": "重要、别漏看的地方"
+    },
+    {
+      "category": "text",
+      "default_color": "#37474f",
+      "editable": [
+        "color",
+        "label",
+        "size"
+      ],
+      "id": "text-note",
+      "name_en": "Text note",
+      "name_zh": "文字备注",
+      "shape": "text-box",
+      "usage_zh": "直接在图上写一句话"
+    },
+    {
+      "category": "measure",
+      "default_color": "#00897b",
+      "editable": [
+        "color",
+        "label"
+      ],
+      "id": "dimension",
+      "name_en": "Dimension line",
+      "name_zh": "尺寸线",
+      "shape": "dimension-line",
+      "usage_zh": "标出两点之间的距离，数值由人填写或 AI 读图填入待确认"
+    },
+    {
+      "category": "measure",
+      "default_color": "#00897b",
+      "editable": [
+        "color",
+        "label"
+      ],
+      "id": "angle",
+      "name_en": "Angle mark",
+      "name_zh": "角度标记",
+      "shape": "angle-arc",
+      "usage_zh": "标出一个角的大小，数值由人填写或 AI 读图填入待确认"
+    }
+  ],
+  "version": 2
 }
